@@ -1,1 +1,50 @@
+//自己的思路
+import java.util.Scanner;
 
+public class test{
+    public static void main(String[] args){
+        //输入一个整数
+        System.out.print("请输入一个整数：");
+        Scanner sc=new Scanner(System.in);
+        int huiwen=sc.nextInt();
+        int tmp1=huiwen,tmp2=huiwen,fan_huiwen=0;
+        //判断这个整数有几位数
+        int weishu=0;
+        while(tmp1!=0){
+            tmp1/=10;
+            weishu++;
+        }//产生位数
+        for(int i=1;i<=weishu;i++){  //将数字反过来
+            fan_huiwen+=tmp2%10* Math.pow(10,(weishu-i));//个位挪到第一位，十位挪到第二位。。。
+            tmp2/=10;
+        }
+        if(fan_huiwen==huiwen){
+            System.out.println(huiwen+"是回文");
+        }else{
+            System.out.println(huiwen+"不是回文");
+        }
+    }
+}
+//-------------------------------------------------------------------------------------------------------
+//优化
+import java.util.Scanner;
+
+public class test{
+    public static void main(String[] args){
+        //输入一个整数
+        System.out.print("请输入一个整数：");
+        Scanner sc=new Scanner(System.in);
+        int huiwen=sc.nextInt();
+        int tmp=huiwen,num=0;
+        while(tmp!=0){    //⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+            int ge = tmp%10;//获取个位
+            num=num*10+ge;  //依次向右拼接
+            tmp=tmp/10;
+        }
+        if(huiwen==num)
+            System.out.println(huiwen+"是回文");
+        else
+            System.out.println(huiwen+"不是回文");
+
+    }
+}
